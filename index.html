@@ -284,7 +284,8 @@ html.tema-anim *,html.tema-anim *::before,html.tema-anim *::after{transition:bac
     <form id="f" novalidate>
       <div class="fl"><label for="n">TU NOMBRE</label><input id="n" name="nombre" autocomplete="name" placeholder="Cómo te llamás"></div>
       <div class="fl"><label for="m">CONTANOS</label><textarea id="m" name="idea" rows="2" placeholder="Qué necesitás"></textarea></div>
-      <div class="fl"><label for="c">MAIL</label><input id="c" name="mail" type="email" autocomplete="email" inputmode="email" placeholder="tu@mail.com"></div>
+      <div class="fl2"><div class="fl"><label for="c">MAIL</label><input id="c" name="mail" type="email" autocomplete="email" inputmode="email" placeholder="tu@mail.com"></div>
+      <div class="fl"><label for="w">TELÉFONO</label><input id="w" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="011 1234-5678" maxlength="16"></div></div>
       <div class="hp" aria-hidden="true"><label for="web">Tu web</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
       <p class="derr" id="derr" role="alert"></p>
       <button class="pill" id="dgo" type="submit">Enviar <b aria-hidden="true">→</b></button>
@@ -830,7 +831,7 @@ function frame(now){raf=0;if(!vis)return;
 }
 
 // ---------- the form ----------
-const f=document.getElementById('f'),err=document.getElementById('derr'),F=['n','m','c'].map(id=>document.getElementById(id));
+const f=document.getElementById('f'),err=document.getElementById('derr'),F=['n','m','c','w'].map(id=>document.getElementById(id));
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){document.getElementById('dtitle').classList.add('on');o.disconnect()}},{threshold:.3}).observe(sec);
 // ---- mail: shape, a real top-level domain, common typos, and a mail server behind the domain ----
 const TLD3=new Set('com net org edu gov gob mil int info biz app dev xyz online site tech store shop io co me tv pro name mobi blog cloud digital email live news club design agency studio space website life world today art'.split(' '));
@@ -848,13 +849,32 @@ async function hasMail(dom){if(dom in mxCache)return mxCache[dom];
   try{const j=await ask('MX');let ok=j.Status===0&&(j.Answer||[]).some(a=>a.type===15&&!/^0 \.$/.test(a.data));
     if(!ok&&j.Status===0){const k=await ask('A');ok=(k.Answer||[]).length>0}
     return mxCache[dom]=ok}catch(_){return true}} // if the check itself fails, don't block the visitor
-async function check(){const [n,m,c]=F.map(x=>x.value.trim());F.forEach(x=>x.removeAttribute('aria-invalid'));
+// ---- WhatsApp: Argentine numbers, formatted while typing as 0AA XXXX-XXXX ----
+const A3=new Set('220 221 223 230 236 237 249 260 261 263 264 266 280 291 294 297 298 299 336 341 342 343 345 348 351 353 358 362 364 370 376 379 380 381 383 385 387 388'.split(' '));
+function arDigits(v){let d=v.replace(/\D/g,'');if(d.startsWith('54'))d=d.slice(2);if(d.startsWith('9')&&d.length>10)d=d.slice(1);if(d.startsWith('0'))d=d.slice(1);
+  const al=d.startsWith('11')?2:A3.has(d.slice(0,3))?3:4;
+  if(d.slice(al,al+2)==='15'&&d.length>10)d=d.slice(0,al)+d.slice(al+2);
+  return {d:d.slice(0,10),al}}
+function arFormat(v){if(/^\D*0\D*$/.test(v))return '0';const {d,al}=arDigits(v);if(!d)return '';
+  const area=d.slice(0,al),rest=d.slice(al),cut=rest.length>4?rest.length-4:0,half=10-al-4;
+  let out='0'+area;if(d.length>al)out+=' '+(rest.length>half?rest.slice(0,half)+'-'+rest.slice(half):rest);
+  return out}
+const WA=F[3];
+let prevW='';
+WA.addEventListener('input',e=>{let v=WA.value,pos=WA.selectionStart;
+  // backspace over a space or hyphen: take the digit before it too
+  if(e.inputType==='deleteContentBackward'&&v.replace(/\D/g,'')===prevW.replace(/\D/g,'')){const k=v.slice(0,pos).search(/\d[^\d]*$/);if(k>=0){v=v.slice(0,k)+v.slice(k+1);pos=k}}
+  const pre=v.slice(0,pos).replace(/\D/g,'').replace(/^0/,'').length;
+  WA.value=prevW=arFormat(v);let i=WA.value?1:0,n=0;while(i<WA.value.length&&n<pre){if(/\d/.test(WA.value[i]))n++;i++}
+  if(document.activeElement===WA)WA.setSelectionRange(i,i)});
+async function check(){const [n,m,c,w]=F.map(x=>x.value.trim());F.forEach(x=>x.removeAttribute('aria-invalid'));
   const bad=(i,msg)=>{F[i].setAttribute('aria-invalid','true');return [i,msg]};
   if(!n)return bad(0,'Decinos cómo te llamás.');
   if(!m)return bad(1,'Contanos qué necesitás, aunque sea en una frase.');
-  if(!c)return bad(2,'Dejanos tu mail para responderte.');
+  if(!c&&!w)return bad(2,'Dejanos un mail o un teléfono para responderte.');
   if(c){const s=mailShape(c);if(s&&s.fix)return bad(2,{fix:s.fix});if(s)return bad(2,s);
     if(!(await hasMail(c.split('@')[1].toLowerCase())))return bad(2,'Ese mail no existe: “'+c.split('@')[1]+'” no recibe correos. Revisalo.')}
+  if(w&&arDigits(w).d.length!==10)return bad(3,'Revisá el número: código de área y número, por ejemplo 011 4234-2422.');
   return null}
 function say(r){err.textContent='';if(typeof r[1]==='string'){err.textContent=r[1];return}
   const b=document.createElement('button');b.type='button';b.textContent=r[1].fix;b.onclick=()=>{F[2].value=r[1].fix;F[2].removeAttribute('aria-invalid');err.textContent='';F[2].focus()};
@@ -863,8 +883,8 @@ function say(r){err.textContent='';if(typeof r[1]==='string'){err.textContent=r[
 // reply-to set to the visitor's mail (source: landing/formulario/Code.gs in the project files)
 const TO='pampamaind@gmail.com',FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbzl-rwXTaSwbPsOLc5dV_XAUMLnx788ftcfIPXN8LkvFoGm59YzffeXWj4g8ybqIq4Dcw/exec';
 const gob=document.getElementById('dgo');
-async function deliver(){const [n,m,c]=F.map(x=>x.value.trim());
-  const data={nombre:n,mensaje:m,mail:c,web:document.getElementById('web').value};
+async function deliver(){const [n,m,c,w]=F.map(x=>x.value.trim());
+  const data={nombre:n,mensaje:m,mail:c,whatsapp:w,web:document.getElementById('web').value};
   gob.disabled=true;const old=gob.firstChild.textContent;gob.firstChild.textContent='Enviando… ';
   // text/plain keeps it a simple request (no CORS preflight, which Apps Script does not answer);
   // if it takes long, after 5 s we thank the visitor and let the request finish on its own (keepalive)
