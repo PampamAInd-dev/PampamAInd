@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escribinos · PampamAInd</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<style>
+@font-face{font-family:"Grenze Gotisch";src:url(../assets/fuentes/GrenzeGotisch-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../assets/fuentes/SourceSans3-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../assets/fuentes/SourceSans3-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbf6ee;color:#111e42;font:400 18px/1.5 "Source Sans 3",system-ui,sans-serif;padding:24px}
+main{max-width:460px;text-align:center}
+img{width:180px;height:auto;margin-bottom:28px}
+h1{font:400 44px/1.1 "Grenze Gotisch",serif;margin:0 0 12px}
+p{margin:0 0 24px;color:#5b4a3a}
+a.btn{display:inline-block;padding:14px 30px;border-radius:999px;background:#111e42;color:#fbf6ee;text-decoration:none;font-weight:600}
+a.btn:focus-visible{outline:3px solid #d9a749;outline-offset:3px}
+small{display:block;margin-top:20px;color:#83665a}
+small a{color:#111e42}
+</style>
+</head>
+<body>
+<main>
+<img src="../assets/wordmark.webp" alt="PampamAInd">
+<h1>Escribinos</h1>
+<p>Estamos abriendo tu mail con un mensaje ya armado. Completalo y mandalo.</p>
+<a class="btn" id="mail" href="mailto:pampamaind@gmail.com?subject=Consulta%20para%20PampamAInd&body=Hola%20PampamAInd%21%0A%0AMi%20nombre%20es%3A%0AMi%20negocio%20es%3A%0ANecesito%20ayuda%20con%20%28p%C3%A1gina%20web%2C%20arrancar%20mi%20negocio%2C%20un%20sistema%20a%20medida%20o%20soporte%20t%C3%A9cnico%29%3A%0A%0ALes%20cuento%20un%20poco%20m%C3%A1s%3A%0A%0A%0AGracias%21">Abrir mi mail</a>
+<small>Si no se abre, escribinos a <a href="mailto:pampamaind@gmail.com">pampamaind@gmail.com</a> o volvé a la <a href="../">web</a>.</small>
+</main>
+<script>setTimeout(function(){location.href=document.getElementById("mail").href},400)</script>
+</body>
+</html>
