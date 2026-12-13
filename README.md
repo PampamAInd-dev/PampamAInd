@@ -28,6 +28,6 @@ Después abrí http://localhost:8000 (o http://localhost:8000/oscura.html).
 
 ## Pendientes
 
-- **Formulario de contacto:** se envía con FormSubmit (`FORM_ENDPOINT` en `index.html` y `oscura.html`) a pampamaind@gmail.com, con el mail de la persona como dirección de respuesta. El primer envío manda un mail de activación a esa casilla: hay que tocar "Activate Form" una sola vez.
+- **Formulario de contacto:** se envía a una aplicación web de Google Apps Script en la cuenta pampamaind@gmail.com (`FORM_ENDPOINT` en `index.html` y `oscura.html`), que manda el mail con el diseño de la marca y la respuesta va a la persona.
 - **Links del pie:** WhatsApp, LinkedIn, Instagram y GitHub todavía apuntan a `#`.
 - **Landing anterior:** quedó en `/consultora/`. Decidir si se mantiene o se borra.
