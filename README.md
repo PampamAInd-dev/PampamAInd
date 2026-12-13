@@ -9,8 +9,9 @@ Sitio estático en un solo archivo HTML (estilos, código y puntos de las figura
 ## Estructura
 
 ```
-index.html      la landing, versión clara (papel crema)
-oscura.html     la misma landing en versión oscura (fondo noche)
+index.html      la landing, versión oscura (fondo noche), con botón arriba a la derecha para pasar a la clara
+clara.html      la misma landing en versión clara (papel crema)
+oscura.html     redirige a la principal (para links viejos)
 assets/         logos, fuentes, fotos y videos de los clientes
 marca/mail/     firma e imágenes del Gmail de PampamAInd
 consultora/     la landing anterior de la consultora
@@ -24,10 +25,10 @@ Las fuentes del manual (Grenze Gotisch para titulares, Source Sans 3 para textos
 python3 -m http.server 8000
 ```
 
-Después abrí http://localhost:8000 (o http://localhost:8000/oscura.html).
+Después abrí http://localhost:8000 (o http://localhost:8000/clara.html).
 
 ## Pendientes
 
-- **Formulario de contacto:** se envía a una aplicación web de Google Apps Script en la cuenta pampamaind@gmail.com (`FORM_ENDPOINT` en `index.html` y `oscura.html`), que manda el mail con el diseño de la marca y la respuesta va a la persona.
+- **Formulario de contacto:** se envía a una aplicación web de Google Apps Script en la cuenta pampamaind@gmail.com (`FORM_ENDPOINT` en `index.html` y `clara.html`), que manda el mail con el diseño de la marca y la respuesta va a la persona.
 - **Links del pie:** WhatsApp, LinkedIn, Instagram y GitHub todavía apuntan a `#`.
 - **Landing anterior:** quedó en `/consultora/`. Decidir si se mantiene o se borra.
