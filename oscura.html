@@ -814,20 +814,24 @@ function check(){const [n,m,c,w]=F.map(x=>x.value.trim());F.forEach(x=>x.removeA
   if(c&&!okMail(c))return bad(2,'Ese mail no parece completo.');
   if(w&&w.replace(/\D/g,'').length<8)return bad(3,'Ese número parece corto.');
   return null}
-// where the message goes: put a form service URL here (for example https://formspree.io/f/xxxx) to receive it directly;
-// while it is empty, the visitor's own mail app opens with the message ready to send
-const FORM_ENDPOINT='',TO='pampamaind@gmail.com';
-function deliver(){const [n,m,c,w]=F.map(x=>x.value.trim());
-  if(FORM_ENDPOINT){fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({nombre:n,mensaje:m,mail:c,whatsapp:w,_subject:'Consulta desde la web: '+n})}).catch(()=>{});return}
-  const body=`Hola, soy ${n}.\n\n${m}\n\n`+(c?`Mail: ${c}\n`:'')+(w?`WhatsApp: ${w}\n`:'');
-  location.href=`mailto:${TO}?subject=${encodeURIComponent('Consulta desde la web: '+n)}&body=${encodeURIComponent(body)}`;
-  document.querySelector('#dthanks p').textContent='Se abrió tu correo con el mensaje listo: solo falta tocar Enviar.'}
-f.addEventListener('submit',e=>{e.preventDefault();const r=check();if(r){err.textContent=r[1];F[r[0]].focus();return}err.textContent='';deliver();
+// where the message goes: FormSubmit mails it to TO, with the visitor's mail as reply-to.
+// The first message sends an activation link to TO; after clicking it, every message arrives on its own.
+const TO='pampamaind@gmail.com',FORM_ENDPOINT='https://formsubmit.co/ajax/'+TO;
+const gob=document.getElementById('dgo');
+async function deliver(){const [n,m,c,w]=F.map(x=>x.value.trim());
+  const data={nombre:n,mensaje:m,whatsapp:w||'(no dejó)',_subject:'Consulta desde la web: '+n,_template:'table',_captcha:'false'};
+  if(c){data.email=c;data._replyto=c}else data.email_de_contacto='(no dejó mail, escribile por WhatsApp)';
+  gob.disabled=true;const old=gob.firstChild.textContent;gob.firstChild.textContent='Enviando… ';
+  try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;return true}
+  catch(_){err.textContent='No se pudo enviar. Probá de nuevo o escribinos a '+TO+'.';return false}
+  finally{gob.disabled=false;gob.firstChild.textContent=old}}
+f.addEventListener('submit',async e=>{e.preventDefault();const r=check();if(r){err.textContent=r[1];F[r[0]].focus();return}err.textContent='';if(!(await deliver()))return;
   const nm=F[0].value.trim().split(/\s+/)[0];document.getElementById('dname').textContent=nm?nm+'.':'gracias.';
   sec.classList.add('sent');const t=document.getElementById('dthanks');requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')));
   setTimeout(()=>{t.focus({preventScroll:true});const r=sec.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.3)sec.scrollIntoView({behavior:RM?'auto':'smooth'})},50);window.__danceTurn(2);window.__danceGlow(1.4)});
 F.forEach(x=>x.addEventListener('input',()=>{if(x.hasAttribute('aria-invalid')){x.removeAttribute('aria-invalid');err.textContent=''}}));
-document.getElementById('dagain').addEventListener('click',()=>{document.querySelector('#dthanks p').textContent='Te escribimos en breve.';sec.classList.remove('sent');document.getElementById('dthanks').classList.remove('on');F.forEach(x=>x.value='');window.__danceGlow(0);F[0].focus({preventScroll:true})});
+document.getElementById('dagain').addEventListener('click',()=>{sec.classList.remove('sent');document.getElementById('dthanks').classList.remove('on');F.forEach(x=>x.value='');window.__danceGlow(0);F[0].focus({preventScroll:true})});
 })();
 </script>
 </body>
