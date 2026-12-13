@@ -1,22 +1,22 @@
 # PampamAInd
 
-Landing de PampamAInd · *Tecnología con trato personal.* Consultora tecnológica para profesionales, comercios y pymes sin área de sistemas.
+Landing de PampamAInd · *Tecnología simple para negocios de verdad.* Consultora tecnológica para profesionales, comercios y pymes sin área de sistemas.
 
-La base es la landing de la recorrida de los personajes; los textos hablan de la consultora y los colores son los del design system (noche, trigo, cielo, cuero, crema, pergamino y tintes de apoyo).
+Una pareja de bailarines hecha de puntos de oro cuenta lo que hacemos mientras bajás: se transforma en una página web, una tijera que corta la cinta de inauguración, un rompecabezas que encaja y un apretón de manos. Después vienen los clientes, cómo trabajamos y el contacto, donde la pareja vuelve a bailar al lado del formulario.
 
-Sitio estático en HTML, CSS y JavaScript vanilla, sin frameworks ni build.
+Sitio estático en un solo archivo HTML (estilos, código y puntos de las figuras van adentro), sin frameworks ni build.
 
 ## Estructura
 
 ```
-index.html      la landing: recorrida en 5 capítulos (encuentro, escuchamos, proponemos, resolvemos, acompañamos) + para quién, servicios, quiénes somos y contacto
-style.css       estilos, escena fija y animaciones de los personajes
-app.js          recorrida según el scroll: posiciones del gaucho y la dama, ocaso, sol, pausa
-assets/         personajes por piezas (cuerpo, mano, pollera), bandera, sol, marca y fuentes
-consultora/     la landing anterior de la consultora (soporte, web, aplicaciones e IA)
+index.html      la landing, versión clara (papel crema)
+oscura.html     la misma landing en versión oscura (fondo noche)
+assets/         logos, fuentes, fotos y videos de los clientes
+marca/mail/     firma e imágenes del Gmail de PampamAInd
+consultora/     la landing anterior de la consultora
 ```
 
-Las fuentes del manual (Grenze Gotisch para titulares, Source Sans 3 para textos) van locales en `assets/fuentes/`, en woff2 y con su licencia OFL.
+Las fuentes del manual (Grenze Gotisch para titulares, Source Sans 3 para textos) van locales en `assets/fuentes/`, en woff2 y con su licencia OFL. La mano del apretón sale del modelo "generic-hand" de @webxr-input-profiles/assets (licencia MIT, crédito dentro del HTML).
 
 ## Ver en local
 
@@ -24,10 +24,10 @@ Las fuentes del manual (Grenze Gotisch para titulares, Source Sans 3 para textos
 python3 -m http.server 8000
 ```
 
-Después abrí http://localhost:8000.
+Después abrí http://localhost:8000 (o http://localhost:8000/oscura.html).
 
 ## Pendientes
 
-- **Formulario de contacto:** en `app.js`, completar `FORM_ENDPOINT` con el endpoint de un servicio de formularios (por ejemplo Formspree). Mientras esté vacío, el formulario arma el correo con los datos y abre el programa de correo de la persona.
-- **Correo de contacto:** `hola@pampamaind.com` (en `FALLBACK_EMAIL`) es un placeholder y hay que confirmarlo.
+- **Formulario de contacto:** hoy abre el correo de la persona con el mensaje listo para pampamaind@gmail.com. Para recibirlo directo sin que tengan que tocar Enviar, crear un formulario en un servicio como Formspree y poner su URL en `FORM_ENDPOINT` (está en `index.html` y en `oscura.html`).
+- **Links del pie:** WhatsApp, LinkedIn, Instagram y GitHub todavía apuntan a `#`.
 - **Landing anterior:** quedó en `/consultora/`. Decidir si se mantiene o se borra.
