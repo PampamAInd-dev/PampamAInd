@@ -30,5 +30,5 @@ Después abrí http://localhost:8000 (el botón de arriba a la derecha cambia en
 ## Pendientes
 
 - **Formulario de contacto:** se envía a una aplicación web de Google Apps Script en la cuenta pampamaind@gmail.com (`FORM_ENDPOINT` en `index.html`), que manda el mail con el diseño de la marca y la respuesta va a la persona.
-- **Links del pie:** LinkedIn, Instagram y GitHub todavía apuntan a `#`. El pie no lleva WhatsApp ; el formulario pide mail o teléfono.
+- **Links del pie:** LinkedIn y GitHub listos. Instagram no tiene link todavía, así que su ícono está oculto (el SVG está en un comentario del pie). El pie no lleva WhatsApp; el formulario pide mail o teléfono.
 - **Landing anterior:** quedó en `/consultora/`. Decidir si se mantiene o se borra.
