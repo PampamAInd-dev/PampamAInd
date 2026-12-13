@@ -1,0 +1,27 @@
+@font-face{font-family:"Grenze Gotisch";src:url(fuentes/GrenzeGotisch-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fuentes/SourceSans3-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fuentes/SourceSans3-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--paper:#f1e9d9;--ink:#111e42;--ink2:#4f4639;--trigo:#d9a749;--oro:#b88a3a;--crema:#fbf6ee;--line:rgba(17,30,66,.14)}
+:root[data-tema=oscura]{color-scheme:dark;--paper:#111e42;--ink:#fbf6ee;--ink2:#c9bda6;--crema:#111e42;--line:rgba(251,246,238,.14)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--trigo);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4vw}
+header img{height:24px;width:auto;display:block}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:8vh 20px 10vh}
+h1{margin:0 0 10px;font:400 clamp(48px,9vw,84px)/.95 "Grenze Gotisch",serif}
+h2{margin:40px 0 8px;font:600 13px/1.2 "Source Sans 3";letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+p,li{margin:0 0 12px}ul{padding-left:20px;margin:0 0 12px}
+.fecha{color:var(--ink2);font-size:15px;margin-bottom:28px}
+.nota{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--crema);text-decoration:none;font:600 15px/1 "Source Sans 3";min-height:46px;padding:12px 16px 12px 20px;border-radius:999px}
+.pill b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--trigo);color:#111e42;font-size:13px}
+footer{padding:18px 4vw 24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+footer a{color:inherit}
+.c404{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c404 .n{font:400 clamp(120px,30vw,220px)/.8 "Grenze Gotisch",serif;color:#8a6424;margin-bottom:12px}
+.c404 p{color:var(--ink2);margin-bottom:28px}
+@media (max-width:600px){header{padding:12px 16px}header img{height:20px}main{padding:6vh 16px 8vh}}
+:root[data-tema=oscura] .c404 .n{color:var(--trigo)}
