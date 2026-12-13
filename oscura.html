@@ -267,7 +267,7 @@ footer a:hover{color:#111e42}
       <p class="derr" id="derr" role="alert"></p>
       <button class="pill" id="dgo" type="submit">Enviar <b aria-hidden="true">→</b></button>
     </form>
-    <div class="dthanks" id="dthanks" role="status" tabindex="-1"><div class="dh"><span><i>Trato hecho,</i></span><span><i id="dname">gracias.</i></span></div><p>Te escribimos en breve.</p><button type="button" class="dback" id="dagain">Escribir otra cosa</button></div>
+    <div class="dthanks" id="dthanks" role="status" tabindex="-1"><div class="dh"><span><i>Ya recibimos tu mensaje,</i></span><span><i id="dname">gracias.</i></span></div><p>Estaremos respondiendo en breve.</p><button type="button" class="dback" id="dagain">↑ Volver al inicio</button></div>
   </div>
 </section>
 </main>
@@ -871,7 +871,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();gob.disabled=true;const
   sec.classList.add('sent');const t=document.getElementById('dthanks');requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')));
   setTimeout(()=>{t.focus({preventScroll:true});const r=sec.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.3)sec.scrollIntoView({behavior:RM?'auto':'smooth'})},50);window.__danceTurn(2);window.__danceGlow(1.4)});
 F.forEach(x=>x.addEventListener('input',()=>{if(x.hasAttribute('aria-invalid')){x.removeAttribute('aria-invalid');err.textContent=''}}));
-document.getElementById('dagain').addEventListener('click',()=>{sec.classList.remove('sent');document.getElementById('dthanks').classList.remove('on');F.forEach(x=>x.value='');window.__danceGlow(0);F[0].focus({preventScroll:true})});
+document.getElementById('dagain').addEventListener('click',()=>{sec.classList.remove('sent');document.getElementById('dthanks').classList.remove('on');F.forEach(x=>x.value='');window.__danceGlow(0);scrollTo({top:0,behavior:RM?'auto':'smooth'})});
 })();
 </script>
 </body>
