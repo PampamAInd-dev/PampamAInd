@@ -28,6 +28,6 @@ Después abrí http://localhost:8000 (o http://localhost:8000/oscura.html).
 
 ## Pendientes
 
-- **Formulario de contacto:** hoy abre el correo de la persona con el mensaje listo para pampamaind@gmail.com. Para recibirlo directo sin que tengan que tocar Enviar, crear un formulario en un servicio como Formspree y poner su URL en `FORM_ENDPOINT` (está en `index.html` y en `oscura.html`).
+- **Formulario de contacto:** se envía con FormSubmit (`FORM_ENDPOINT` en `index.html` y `oscura.html`) a pampamaind@gmail.com, con el mail de la persona como dirección de respuesta. El primer envío manda un mail de activación a esa casilla: hay que tocar "Activate Form" una sola vez.
 - **Links del pie:** WhatsApp, LinkedIn, Instagram y GitHub todavía apuntan a `#`.
 - **Landing anterior:** quedó en `/consultora/`. Decidir si se mantiene o se borra.
