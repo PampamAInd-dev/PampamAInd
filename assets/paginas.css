@@ -26,8 +26,10 @@ footer a{color:inherit}
 @media (max-width:600px){header{padding:12px 16px}header img{height:20px}main{padding:6vh 16px 8vh}}
 :root[data-tema=oscura] .c404 .n{color:var(--trigo)}
 table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:16px}
-th{width:34%;text-align:left;font-weight:600;color:var(--ink2);vertical-align:top}
-th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:600;color:var(--ink2);vertical-align:top}
+thead th{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+table.kv th{width:34%}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 mark{background:rgba(217,167,73,.35);color:inherit;border-radius:4px;padding:0 3px}
 main{max-width:760px}
-@media (max-width:600px){th,td{display:block;width:auto;padding:4px 0}th{border:0;padding-top:12px}}
+@media (max-width:600px){table{font-size:15px}table.kv th,table.kv td{display:block;width:auto;padding:4px 0}table.kv th{border:0;padding-top:12px}th,td{padding-right:8px}}
